@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIFTY 50 Smart Trader</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--muted:#9aabc2;--line:#26364d;--green:#20c997;--red:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf4ff;font:15px system-ui,Arial,sans-serif}
+header{padding:20px 16px;border-bottom:1px solid var(--line);background:#101a2a}
+h1{font-size:22px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px}
+main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.metric{font-size:12px;color:var(--muted)}.value{font-size:20px;font-weight:700;margin-top:5px}
+.notice{font-size:13px;line-height:1.5;color:#ffd98a}
+.chart{height:520px;padding:0;overflow:hidden}.tradingview-widget-container,.tradingview-widget-container__widget{height:100%;width:100%}
+h2{font-size:17px;margin:0 0 10px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.pill{display:inline-block;border-radius:99px;padding:5px 9px;background:#26364d;font-size:12px}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:8px}
+@media(max-width:650px){.row{grid-template-columns:1fr}.chart{height:430px}}
+</style>
+</head>
+<body>
+<header><h1>NIFTY 50 Smart Trader</h1><div class="sub">Market chart and trading-study dashboard</div></header>
+<main>
+<section class="row">
+<div class="card"><div class="metric">Instrument</div><div class="value">NIFTY 50</div><div class="sub">NSE index</div></div>
+<div class="card"><div class="metric">Chart timeframe</div><div class="value">15 minutes</div><div class="sub">Change timeframe in chart controls</div></div>
+<div class="card"><div class="metric">Signal status</div><div class="value"><span class="pill">Study only</span></div><div class="sub">No live buyer/seller feed connected</div></div>
+</section>
+<section class="card chart">
+<div class="tradingview-widget-container">
+<div class="tradingview-widget-container__widget"></div>
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+{"autosize":true,"symbol":"NSE:NIFTY","interval":"15","timezone":"Asia/Kolkata","theme":"dark","style":"1","locale":"en","allow_symbol_change":true,"calendar":false,"support_host":"https://www.tradingview.com"}
+</script>
+</div>
+</section>
+<section class="card">
+<h2>Buyer / seller pressure</h2>
+<p class="notice">This prototype does not receive exchange order-flow or live buyer/seller data. The chart is provided by TradingView. Do not treat this panel as a live signal or trade recommendation.</p>
+<p class="muted">To calculate genuine signals, a permitted real-time market-data provider and a tested strategy are required. Volume, VWAP, EMA and RSI can be added after a data source is selected.</p>
+</section>
+<footer>For learning and chart study only. Trading involves risk.</footer>
+</main>
+</body>
+</html>
